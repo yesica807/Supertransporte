@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KIAI Transporte - Sistema de Acceso</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+    <div id="login-screen" class="login-container">
+        
+        <div id="box-login" class="login-box">
+            <img src="imagenes/iconografia.png" class="login-logo-img" alt="Logo KIAI">
+            <h2>KIAI Transporte</h2>
+            <p>Seleccione su perfil e inicie sesión</p>
+
+            <div class="role-selector">
+                <div class="role-option active" id="opt-admin" onclick="seleccionarPerfil('admin')">
+                    <i class="ph ph-shield-check"></i>
+                    <span>Administrador</span>
+                </div>
+                <div class="role-option" id="opt-despacho" onclick="seleccionarPerfil('despacho')">
+                    <i class="ph ph-truck"></i>
+                    <span>Despachador</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label id="label-user">NIT de Usuario</label>
+                <input type="text" id="login-nit" placeholder="Ej: 901337751">
+            </div>
+            <div class="input-group">
+                <label>Contraseña</label>
+                <input type="password" id="login-pass" placeholder="••••••••">
+            </div>
+
+            <button onclick="intentarLogin()" class="btn-primary btn-login">Acceder al Sistema</button>
+            
+            <div class="login-options-clean">
+                <a href="#" onclick="ayudaPassword()">¿No puede ingresar?</a>
+            </div>
+            
+            <p id="login-error" class="error-msg"></p>
+        </div>
+
+    </div>
+
+    <div id="main-app" class="container hidden">
+        
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="imagenes/iconografia.png" class="logo-img-nueva" alt="Logo">
+                <span class="logo-text-fixed">kiai<strong>Transporte</strong></span>
+            </div>
+
+            <div class="user-profile">
+                <div class="avatar-container">
+                    <img id="user-photo" src="https://ui-avatars.com/api/?name=Admin+Kiai&background=0066FF&color=fff" 
+                         alt="Perfil" onclick="cambiarFotoPerfil()" style="cursor: pointer;">
+                    
+                    <label class="photo-edit">
+                        <i class="ph ph-camera"></i>
+                        <input type="file" id="upload-photo" accept="image/*" style="display:none" onchange="actualizarFotoPerfil(event)">
+                    </label>
+                </div>
+                <div class="user-details">
+                    <p id="display-nit">NIT: ---</p>
+                    <span id="display-rol" style="display: block; font-size: 0.75rem; text-transform: uppercase; color: #EF7B18;">Cargando...</span>
+                    <div onclick="borrarFoto()" style="font-size: 11px; color: #000; cursor: pointer; text-decoration: underline; font-weight: bold; margin-top: 4px;">Borrar foto</div>
+                </div>
+            </div>
+
+            <nav id="sidebar-nav"></nav>
+
+            <button class="btn-logout" onclick="logout()">
+                <i class="ph ph-sign-out"></i> Salir del Sistema
+            </button>
+        </aside>
+
+        <main class="content">
+            <header>
+                <h1 id="view-title">Bienvenido</h1>
+                <div class="header-badge">SISTEMA OPERATIVO</div>
+            </header>
+
+            <div id="view-container">
+                <div class="card">Seleccione un módulo para comenzar.</div>
+            </div>
+        </main>
+    </div>
+
+    <div id="modal-vehiculo" class="modal-overlay hidden">
+        <div class="modal-card">
+            <h3>Ingresar Nueva Placa</h3>
+            <div class="input-group">
+                <label>Número de Placa</label>
+                <input type="text" id="vh-placa" placeholder="ABC-123">
+            </div>
+            <div class="input-group">
+                <label>Modelo / Año</label>
+                <input type="text" id="vh-modelo" placeholder="2024">
+            </div>
+            <div class="input-group-check">
+                <input type="checkbox" id="vh-estado" checked>
+                <label for="vh-estado">Vehículo Autorizado en SICOV</label>
+            </div>
+            <div class="modal-buttons">
+                <button onclick="cerrarModalGeneral('modal-vehiculo')" class="btn-sec">Cancelar</button>
+                <button onclick="guardarVehiculoNuevo()" class="btn-pri">Guardar Vehículo</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-conductor" class="modal-overlay hidden">
+        <div class="modal-card">
+            <h3>Registrar Nuevo Conductor</h3>
+            <div class="input-group">
+                <label>Nombre Completo</label>
+                <input type="text" id="cd-nombre" placeholder="Nombre del conductor">
+            </div>
+            <div class="input-group">
+                <label>Cédula de Ciudadanía</label>
+                <input type="text" id="cd-cedula" placeholder="1000xxxxxx">
+            </div>
+            <div class="input-group-check">
+                <input type="checkbox" id="cd-estado" checked>
+                <label for="cd-estado">Documentación Vigente</label>
+            </div>
+            <div class="modal-buttons">
+                <button onclick="cerrarModalGeneral('modal-conductor')" class="btn-sec">Cancelar</button>
+                <button onclick="guardarConductorNuevo()" class="btn-pri">Registrar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    
+</body>
+</html>
